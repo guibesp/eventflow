@@ -14,4 +14,13 @@ synthetic data CC0-1.0. No cloud provisioning, credentials, production data or s
   application ledger/state/outbox transactions followed by separate acknowledgement.
   This is a local alternative, not a Pub/Sub emulator or end-to-end exactly-once claim.
 - Event schemas v1/v2 and 13 seeded scenarios implemented; 53 focused tests passed.
-- Consumer, broker, recovery, reports, CI, real demo and publication in progress.
+- Durable consumer, bounded retries/DLQ/redrive, idempotent effects, ledger/state/outbox,
+  async producer and reports implemented. Actual process interruption test exits 17
+  between commit/ack and recovers with a duplicate delivery but a single local effect.
+- Integrated local validation: **101 tests passed in 12.05 seconds**, lint and format
+  passed, pip check passed. Export now refuses unsettled/unreconciled reports and
+  validates editorial metadata, paths, finite metrics and provenance.
+- Official Pub/Sub emulator smoke passed at 127.0.0.1:18085: 6 published/acked,
+  5 unique applied, 1 duplicate, 5 outbox rows, 0 backlog. Emulator image digest pinned;
+  limits 1 CPU/512MB/JVM256MB. Only EventFlow container/network were stopped afterward.
+- Docker package build and remote CI validation in progress; no GCP deployment.

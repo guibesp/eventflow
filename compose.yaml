@@ -1,0 +1,13 @@
+name: guibesp-eventflow
+services:
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli@sha256:a3c59aaecf004bc3f1d17fa32e2603480b443357886350aed6a7089ee9a6f836
+    command: ["gcloud", "beta", "emulators", "pubsub", "start", "--project=eventflow-local", "--host-port=0.0.0.0:8085"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx256m
+      CLOUDSDK_CORE_DISABLE_USAGE_REPORTING: 'true'
+      CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK: 'true'
+    ports:
+      - "127.0.0.1:18085:8085"
+    cpus: 1.0
+    mem_limit: 512m
