@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "id": "eventflow",
+  "title": "EventFlow",
+  "summary": "Durable delivery, idempotent local effects and measured recovery scenarios.",
+  "status": "completed",
+  "updated_at": "2026-12-27T19:34:56.483088+00:00",
+  "tags": [
+    "Python",
+    "SQL",
+    "SQLite"
+  ],
+  "source": {
+    "name": "Original seeded synthetic commerce events",
+    "license": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "case_study": "case-study.md",
+  "repository_url": "https://github.com/guibesp/eventflow",
+  "metrics": [
+    {
+      "name": "received",
+      "value": 68,
+      "unit": "deliveries",
+      "measured_at": "2026-12-27T19:34:56.483088+00:00",
+      "method": "SQL count of durable delivery envelopes; sum across independent synthetic scenarios"
+    },
+    {
+      "name": "processed_unique",
+      "value": 52,
+      "unit": "events",
+      "measured_at": "2026-12-27T19:34:56.483088+00:00",
+      "method": "SQL count of committed idempotency ledger entries; sum across independent synthetic scenarios"
+    },
+    {
+      "name": "delivery_attempts",
+      "value": 113,
+      "unit": "attempts",
+      "measured_at": "2026-12-27T19:34:56.483088+00:00",
+      "method": "SQL count of durable delivery lease claims; sum across independent synthetic scenarios"
+    },
+    {
+      "name": "late_events",
+      "value": 5,
+      "unit": "events",
+      "measured_at": "2026-12-27T19:34:56.483088+00:00",
+      "method": "SQL count of ledger rows flagged late using envelope event/receipt time; sum across independent synthetic scenarios"
+    }
+  ]
+}

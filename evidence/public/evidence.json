@@ -1,0 +1,480 @@
+{
+  "normal": {
+    "measured_at": "2026-12-27T19:34:56.409526+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 5,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "duplicate": {
+    "measured_at": "2026-12-27T19:34:56.414784+00:00",
+    "received": 6,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 6,
+    "statuses": {
+      "acked": 6
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "duplicate": 1
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "out_of_order": {
+    "measured_at": "2026-12-27T19:34:56.420083+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 8,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "retry": 3
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "late": {
+    "measured_at": "2026-12-27T19:34:56.424724+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 5,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5
+    },
+    "late_events": 5,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "invalid_payload": {
+    "measured_at": "2026-12-27T19:34:56.428990+00:00",
+    "received": 5,
+    "processed_unique": 1,
+    "outbox_rows": 1,
+    "delivery_attempts": 17,
+    "statuses": {
+      "acked": 1,
+      "dead": 4
+    },
+    "attempt_outcomes": {
+      "applied": 1,
+      "dead": 4,
+      "retry": 12
+    },
+    "late_events": 0,
+    "orders": [],
+    "dlq": [
+      {
+        "delivery_id": 2,
+        "reason": "invalid_event",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 3,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 4,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 5,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      }
+    ],
+    "unique_valid_received": 4,
+    "invalid_contract_deliveries": 1,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "incompatible_schema": {
+    "measured_at": "2026-12-27T19:34:56.432859+00:00",
+    "received": 5,
+    "processed_unique": 1,
+    "outbox_rows": 1,
+    "delivery_attempts": 17,
+    "statuses": {
+      "acked": 1,
+      "dead": 4
+    },
+    "attempt_outcomes": {
+      "applied": 1,
+      "dead": 4,
+      "retry": 12
+    },
+    "late_events": 0,
+    "orders": [],
+    "dlq": [
+      {
+        "delivery_id": 2,
+        "reason": "unsupported_schema",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 3,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 4,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      },
+      {
+        "delivery_id": 5,
+        "reason": "missing_order_dependency",
+        "replayed_at": null
+      }
+    ],
+    "unique_valid_received": 4,
+    "invalid_contract_deliveries": 1,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "temporary_failure": {
+    "measured_at": "2026-12-27T19:34:56.437645+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 11,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "retry": 6
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "permanent_failure": {
+    "measured_at": "2026-12-27T19:34:56.441646+00:00",
+    "received": 3,
+    "processed_unique": 2,
+    "outbox_rows": 2,
+    "delivery_attempts": 3,
+    "statuses": {
+      "acked": 2,
+      "dead": 1
+    },
+    "attempt_outcomes": {
+      "applied": 2,
+      "dead": 1
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "created",
+        "version": 1,
+        "count": 1
+      }
+    ],
+    "dlq": [
+      {
+        "delivery_id": 3,
+        "reason": "invalid_state_transition",
+        "replayed_at": null
+      }
+    ],
+    "unique_valid_received": 3,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "dlq": {
+    "measured_at": "2026-12-27T19:34:56.446276+00:00",
+    "received": 6,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 6,
+    "statuses": {
+      "acked": 5,
+      "dead": 1
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "dead": 1
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [
+      {
+        "delivery_id": 6,
+        "reason": "invalid_event",
+        "replayed_at": null
+      }
+    ],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 1,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "recovery": {
+    "measured_at": "2026-12-27T19:34:56.450864+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 6,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "duplicate": 1
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "replay": {
+    "measured_at": "2026-12-27T19:34:56.456958+00:00",
+    "received": 10,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 21,
+    "statuses": {
+      "acked": 10
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "dead": 3,
+      "duplicate": 5,
+      "retry": 8
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [
+      {
+        "delivery_id": 3,
+        "reason": "injected_permanent_failure",
+        "replayed_at": 1798399871.0080638
+      },
+      {
+        "delivery_id": 4,
+        "reason": "sequence_gap",
+        "replayed_at": 1798399871.0168755
+      },
+      {
+        "delivery_id": 5,
+        "reason": "sequence_gap",
+        "replayed_at": 1798399871.0256097
+      }
+    ],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "cancellation": {
+    "measured_at": "2026-12-27T19:34:56.460746+00:00",
+    "received": 3,
+    "processed_unique": 3,
+    "outbox_rows": 3,
+    "delivery_attempts": 3,
+    "statuses": {
+      "acked": 3
+    },
+    "attempt_outcomes": {
+      "applied": 3
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "cancelled",
+        "version": 2,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 3,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  },
+  "schema_v2": {
+    "measured_at": "2026-12-27T19:34:56.483088+00:00",
+    "received": 5,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 5,
+    "statuses": {
+      "acked": 5
+    },
+    "attempt_outcomes": {
+      "applied": 5
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  }
+}

@@ -23,4 +23,12 @@ synthetic data CC0-1.0. No cloud provisioning, credentials, production data or s
 - Official Pub/Sub emulator smoke passed at 127.0.0.1:18085: 6 published/acked,
   5 unique applied, 1 duplicate, 5 outbox rows, 0 backlog. Emulator image digest pinned;
   limits 1 CPU/512MB/JVM256MB. Only EventFlow container/network were stopped afterward.
-- Docker package build and remote CI validation in progress; no GCP deployment.
+- Docker package build and installed-package demo passed on Python 3.12 with network
+  disabled, 1 CPU/512MB, all 13 scenarios settled. Container removed automatically.
+- Remote GitHub Actions passed on Linux/Python 3.12 and 3.14 at commit 6172911:
+  https://github.com/guibesp/eventflow/actions/runs/52160553233
+- English README/contracts/ADRs/operations/GCP reference/limitations and measured
+  evidence are complete. Final local demo received 68 deliveries across 13 scenarios;
+  all reconciled. Public package in evidence/public; emulator evidence kept separately.
+- EventFlow is complete and publicly reviewable. No cloud deployment occurred;
+  editorial draft 0.1 acceptance remains pending. Data Lineage Explorer is next.

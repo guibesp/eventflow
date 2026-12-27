@@ -84,7 +84,7 @@ followed by independent reconciliation. No such cloud writer is claimed here.
 [Storage Write API streams](https://docs.cloud.google.com/bigquery/docs/write-api-grpc),
 [offset handling](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices).
 
-## Official emulator evaluation
+## Official emulator execution
 
 The official Pub/Sub emulator is an optional transport-integration environment;
 it is not required for the default local demo. Google documents local publishing,
@@ -92,12 +92,27 @@ push/pull delivery, replay, retry and dead-letter support. It does not support I
 and its BigQuery subscriptions do not deliver data to BigQuery. Its documented
 differences prevent treating an emulator run as production validation. [Pub/Sub emulator](https://docs.cloud.google.com/pubsub/docs/emulator).
 
-Running that profile would require a locally available Google Cloud CLI and JDK,
-or the official CLI container image. Use a fake local project ID, a free loopback
-port and explicit emulator routing; no real cloud project or authentication is
-needed for emulator resources. Do not start it on another project's port or assume
-its session state replaces the application's durable history. The validation
-report determines whether an emulator profile was actually executed.
+The optional profile was executed locally with the official CLI container image,
+pinned to digest `sha256:a3c59aaecf004bc3f1d17fa32e2603480b443357886350aed6a7089ee9a6f836`.
+Compose uses project `guibesp-eventflow`, the fake project ID `eventflow-local`, and
+loopback endpoint `http://127.0.0.1:18085`. The container is limited to one CPU and
+512 MB of memory; the JVM heap is capped at 256 MB. No real cloud project or login
+was needed for emulator resources.
+
+The REST smoke published six messages, durably accepted and acknowledged six
+deliveries, then processed five unique events with one duplicate and five outbox
+rows. No work remained pending. The bridge acknowledged the emulator after the
+local inbox commit, before domain processing; local acknowledgement followed the
+ledger/state/outbox transaction. These are two separate acceptance boundaries.
+The bridge accepts explicit loopback HTTP endpoints, disables redirects and bypasses
+HTTP proxy routing. It is a bounded publish/pull/ack integration smoke, not a
+general production transport service or a demonstration of every emulator feature.
+
+The smoke creates isolated topic/subscription names and removes those resources on
+completion. The emulator session is not the application's durable history; the
+SQLite inbox remains the recovery boundary after external acknowledgement.
+See [local operations](operations.md) to reproduce the profile without touching
+other projects' containers or ports.
 
 The official Firestore emulator was also considered, but passing against it would
 not demonstrate production transaction contention, index requirements or all

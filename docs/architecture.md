@@ -5,6 +5,10 @@ Its primary execution path is a local Python application with an asynchronous
 producer/consumer boundary and SQLite persistence. The local delivery queue is an
 application component, not the Google Cloud Pub/Sub emulator.
 
+An optional REST bridge has also been exercised against the official Pub/Sub
+emulator. That transport smoke feeds the same durable local inbox and consumer;
+it does not deploy the application to GCP.
+
 ```mermaid
 flowchart LR
     G[Seeded synthetic producer] --> V[Versioned event envelope]
@@ -82,17 +86,52 @@ this project does not use that property as evidence of distributed worker behavi
 
 ## Time, ordering and failure policy
 
-`occurred_at` records origin event time; `received_at` records receipt time. Late
-arrival is observable and does not itself justify dropping an otherwise valid
+`occurred_at` and `received_at` are source-envelope timestamps. The late flag counts
+logical events whose envelope receipt time exceeds origin time by more than 3,600
+seconds. The durable delivery table separately records the actual local enqueue
+time. These are distinct measurements: source-envelope lateness is not an observed
+end-to-end transport latency. Late arrival does not itself justify dropping a valid
 event. Entity sequence and allowed state transitions determine whether an event
 can be applied. A missing prerequisite can be retried; an invalid transition or
 incompatible contract is classified separately.
 
 Retries persist their due time and attempt history using bounded exponential
-backoff. Waiting work is not repeatedly processed in a busy loop. Exhaustion leads
+backoff measured from the end of the failed attempt. Defaults are five attempts,
+a 0.1-second base delay, a two-second cap and a 30-second lease. There is no jitter.
+Waiting work is not repeatedly processed in a busy loop. Exhaustion leads
 to a durable dead-letter record. Controlled replay preserves the original failure
 history and returns work through the same validation and idempotency boundaries.
 It does not bypass a schema or force an invalid business transition to succeed.
+Replay requires the current dead-letter reason to match the operator's expected
+reason and is limited to three redrive rounds per delivery. Attempt history keeps
+the round number even though the per-round attempt counter resets.
+
+## Optional official-emulator bridge
+
+```mermaid
+flowchart LR
+    P[Synthetic publisher] --> E[Official Pub/Sub emulator]
+    E --> B[Loopback-only REST pull bridge]
+    B --> I[(Commit local durable inbox)]
+    I --> A[Acknowledge external Pub/Sub delivery]
+    I --> C[Local consumer transaction]
+    C --> L[(Ledger + state + outbox)]
+    L --> K[Acknowledge local delivery]
+```
+
+The bridge has two acknowledgement boundaries. It acknowledges the external
+emulator delivery after the inbox insert commits, then the local consumer applies
+domain effects and acknowledges its own delivery. A bridge crash before the external
+ack can create an additional inbox delivery; the ledger prevents another logical
+effect. A consumer crash after the effect commit but before local ack is recovered
+through the same ledger. External acknowledgement in this profile therefore means
+durable local acceptance, not completion of a business transition.
+
+The verified smoke published six deliveries and produced five unique processed
+events, one duplicate outcome and five outbox rows, with no pending work. It tests
+publish/pull/ack connectivity and the inbox boundary, not cloud authentication,
+production ordering or managed retry behavior. See [operations](operations.md) for
+the isolated Compose profile and [GCP reference](gcp-reference.md) for its limits.
 
 ## Reconciliation and presentation boundary
 

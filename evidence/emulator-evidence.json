@@ -1,0 +1,37 @@
+{
+  "transport": "official-pubsub-emulator",
+  "cloud_deployed": false,
+  "published": 6,
+  "local_processing": {
+    "measured_at": "2026-12-27T19:31:05.912468+00:00",
+    "received": 6,
+    "processed_unique": 5,
+    "outbox_rows": 5,
+    "delivery_attempts": 6,
+    "statuses": {
+      "acked": 6
+    },
+    "attempt_outcomes": {
+      "applied": 5,
+      "duplicate": 1
+    },
+    "late_events": 0,
+    "orders": [
+      {
+        "status": "delivered",
+        "version": 4,
+        "count": 1
+      }
+    ],
+    "dlq": [],
+    "unique_valid_received": 5,
+    "invalid_contract_deliveries": 0,
+    "reconciliation": {
+      "transport_partition_balanced": true,
+      "acknowledged_without_effect": 0,
+      "effects_without_received_event": 0,
+      "ledger_outbox_balanced": true,
+      "unsettled_deliveries": 0
+    }
+  }
+}
