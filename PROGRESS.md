@@ -1,0 +1,17 @@
+# EventFlow progress
+
+## Authorization and boundaries
+
+Explicit owner request authorizes implementation and public incremental pushes under
+guibesp/eventflow. Preserve Data Sentinel and other projects. Software MIT, original
+synthetic data CC0-1.0. No cloud provisioning, credentials, production data or site work.
+
+## Milestones
+
+- Shared planning updated with approved EventFlow and Data Lineage Explorer scopes;
+  Explorer starts only after EventFlow is concluded. Shared draft contract 0.1 unchanged.
+- Architecture: async Python orchestration and durable SQLite delivery leases,
+  application ledger/state/outbox transactions followed by separate acknowledgement.
+  This is a local alternative, not a Pub/Sub emulator or end-to-end exactly-once claim.
+- Event schemas v1/v2 and 13 seeded scenarios implemented; 53 focused tests passed.
+- Consumer, broker, recovery, reports, CI, real demo and publication in progress.

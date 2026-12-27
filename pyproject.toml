@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eventflow"
+version = "0.1.0"
+description = "Durable asynchronous ecommerce event processing with explicit delivery and effect semantics"
+requires-python = ">=3.12"
+dependencies = ["jsonschema==4.25.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2", "ruff==0.15.0"]
+
+[project.scripts]
+eventflow = "eventflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/eventflow/schemas" = ["schemas/event-v1.json", "schemas/event-v2.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
